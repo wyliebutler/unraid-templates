@@ -1,0 +1,32 @@
+<Container version="2">
+  <Name>open-songbook</Name>
+  <Repository>ghcr.io/wyliebutler/open-songbook:latest</Repository>
+  <Registry>https://github.com/wyliebutler/open-songbook/pkgs/container/open-songbook</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/wyliebutler/open-songbook/issues</Support>
+  <Project>https://github.com/wyliebutler/open-songbook</Project>
+  <ReadMe>https://github.com/wyliebutler/open-songbook#readme</ReadMe>
+  <Overview>Self-hosted, 100% offline-first band guitar chord, tab, songwriting, and stage setlist Progressive Web App (PWA) built on Node.js and built-in SQLite with zero external database containers required.
+
+Features per-bandmate Key and Capo transposition with automatic Concert Key calculation, interactive SVG guitar fretboard diagrams, OLED Stage Dark and Paper Light themes, 2-column tablet fit, Bluetooth foot-pedal scrolling, an interactive Visual Songwriter Studio, printable 1-page Stage Floor Setlists, and a 4-way song importer (Ultimate Guitar, Chordie, in-memory PDF/OCR conversion, and ChordPro/HTML bulk migration).
+
+First-Run Setup: Open the WebUI after starting the container to name your songbook and create your Admin account. To install as a full offline PWA on iPads and Android tablets with Screen Wake Lock, expose the container over HTTPS via Unraid Tailscale or a reverse proxy.</Overview>
+  <Category>MediaApp:Music Productivity:</Category>
+  <Icon>https://raw.githubusercontent.com/wyliebutler/unraid-templates/main/icons/open-songbook.png</Icon>
+  <WebUI>http://[IP]:[PORT:3000]</WebUI>
+  <TailscaleStateDir>/app/data/.tailscale_state</TailscaleStateDir>
+  <License>MIT</License>
+  <ExtraSearchTerms>guitar chords tabs lyrics setlist band music sheet chordpro songbook songwriting pwa stage</ExtraSearchTerms>
+  <Screenshot>https://raw.githubusercontent.com/wyliebutler/open-songbook/main/docs/screenshots/02-library-catalog.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/wyliebutler/open-songbook/main/docs/screenshots/03-stage-song-viewer.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/wyliebutler/open-songbook/main/docs/screenshots/04-paper-light-2col-tablet.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/wyliebutler/open-songbook/main/docs/screenshots/05-songwriter-studio.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/wyliebutler/open-songbook/main/docs/screenshots/06-unified-song-importer.png</Screenshot>
+  <Config Name="WebUI Port" Target="3000" Default="3000" Mode="tcp" Description="HTTP port for the Open Songbook web interface." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Appdata" Target="/app/data" Default="/mnt/user/appdata/open-songbook" Mode="rw" Description="Persistent folder where songbook.sqlite is stored." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Default Songbook Name" Target="BAND_NAME" Default="Open Songbook" Mode="" Description="Initial band or songbook title before customizing it in the First-Run Setup Wizard or Admin Settings." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID the container runs as after setting appdata ownership (99 = Unraid nobody)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the container runs as after setting appdata ownership (100 = Unraid users)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
